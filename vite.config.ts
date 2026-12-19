@@ -25,11 +25,7 @@ function stripModuleDirectivesPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     stripModuleDirectivesPlugin(),
-    tanstackStart({
-      server: {
-        preset: "vercel",
-      },
-    }),
+    tanstackStart(),
     react(),
     tailwindcss(),
     tsconfigPaths(),

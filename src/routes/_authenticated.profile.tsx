@@ -71,6 +71,8 @@ function ProfileShell() {
     );
   }
 
+  const registration = data.registration;
+
   return (
     <section className="max-w-5xl mx-auto px-6 py-10">
       <header className="flex flex-wrap items-start justify-between gap-4 mb-6">
@@ -79,12 +81,12 @@ function ProfileShell() {
             AIDIFILN attendee
           </p>
           <h1 className="text-2xl md:text-3xl font-bold" style={{ color: "var(--text-primary)", fontFamily: "Space Grotesk, sans-serif" }}>
-            {data.profile.display_name || data.registration.full_name}
+            {data.profile.display_name || registration.full_name}
           </h1>
           <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-            {ATTENDEE_LABELS[data.registration.attendee_type] ?? data.registration.attendee_type}
+            {ATTENDEE_LABELS[registration.attendee_type] ?? registration.attendee_type}
             {" · "}
-            {TRACKS.find(t => t.slug === data.registration.track_selection)?.title ?? data.registration.track_selection ?? "No track yet"}
+            {TRACKS.find(t => t.slug === registration.track_selection)?.title ?? registration.track_selection ?? "No track yet"}
           </p>
         </div>
         <button
