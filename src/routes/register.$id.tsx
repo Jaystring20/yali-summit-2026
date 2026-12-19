@@ -237,7 +237,6 @@ function ConfirmationPage() {
             { label: "Name", value: data.full_name },
             { label: "Track", value: track?.title ?? data.track_selection },
             { label: "Attendee type", value: ATTENDEE_LABELS[data.attendee_type ?? ""] ?? data.attendee_type },
-            { label: "State", value: data.state },
           ].map(({ label, value }) =>
             value ? (
               <motion.div key={label} variants={staggerChild}>
